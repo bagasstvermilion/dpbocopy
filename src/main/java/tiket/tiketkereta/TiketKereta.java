@@ -26,7 +26,6 @@ public class TiketKereta {
         Utility.initializeTiket();
            
         while (isAccessMainMenu){
-            try {
                 System.out.println("-----------------------------MENU LOGIN---------------------------------");
                 System.out.println("1. Login sebagai pemesan");
                 System.out.println("2. Login sebagai petugas");
@@ -62,26 +61,19 @@ public class TiketKereta {
                                             System.out.print("Input Kode Tiket: ");
                                             String kode = in.next();
                                             selectedTiket=currentUser.findTiket(kode);
-                                            if (selectedTiket!=null&&selectedTiket.getStatus().equals("Booked")) {
+                                            
                                                 System.out.print("Input tanggal keberangkatan baru: ");
                                                 String tgl = in.next();
                                                 selectedTiket.rescheduleTiket(tgl);
                                                 System.out.println("Tiket berhasil diubah jadwal");
-                                            } else {
-                                                System.out.println("Kode tiket tidak ditemukan");
-                                            }
+
                                             break;
                                         case 4:
                                             System.out.print("Input Kode Tiket: ");
                                             kode = in.next();
                                             selectedTiket=currentUser.findTiket(kode);
-                                            if (selectedTiket!=null&&selectedTiket.getStatus().equals("Booked")) {
                                                 selectedTiket.cancelTiket();
                                                 System.out.println("Tiket berhasil dibatalkan");
-
-                                            } else {
-                                                System.out.println("Kode tiket tidak ditemukan");
-                                            }
                                             break;
                                         case 5:
                                             System.out.println("Daftar penumpang: ");
@@ -95,20 +87,11 @@ public class TiketKereta {
                                             if (mau.equals("y")){
                                                 boolean topIsValid = false;
                                                 while (!topIsValid){
-                                                    try {
                                                         System.out.print("Masukkan nominal top up: ");
                                                         int jumlahTopup = in.nextInt();
-                                                            if (jumlahTopup > 0) {
-                                                                saldo.topUp(jumlahTopup);
-                                                                System.out.println("Anda berhasil top up, saldo anda sekarang: "+saldo.getJumlahSaldo());
-                                                            } else {
-                                                                System.out.println("Jumlah topup tidak boleh kurang dari 0.\n");
-                                                            }
+                                                        saldo.topUp(jumlahTopup);
+                                                           
                                                         topIsValid = true;
-                                                    } catch (Exception e){
-                                                        System.out.println("Mohon hanya masukkan angka untuk nominal top up");
-                                                        in.nextLine();
-                                                    }
                                                 }
                                             } else if (mau.equals("n")){
                                                 System.out.println("Terimakasih.\n");
@@ -193,11 +176,7 @@ public class TiketKereta {
                         System.out.println("Input tidak valid, silahkan input kembali");
                         break;
                 }
-            } catch (Exception e){
-                System.out.println("Input tidak valid. Silakan masukkan angka yang tersedia");
-                in.nextLine();
-            }
-            
+           
         }
     }
 }
