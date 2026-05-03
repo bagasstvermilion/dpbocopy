@@ -34,7 +34,6 @@ public class TiketKereta {
                 pilihLogin = in.nextInt();
                 switch (pilihLogin) {
                     case 1:
-                        try {
                             System.out.print("Masukkan email: ");
                             email = in.next();
                             System.out.print("Masukkan password: ");
@@ -108,12 +107,7 @@ public class TiketKereta {
                                             break;
                                     }
                                 }
-                            }
-                        } catch(Exception e){
-                            System.out.println("Maaf, akun petugas tidak dapat login sebagai Pemesan");
-                        }
-                        
-                        
+                            }                        
                         break;
                     case 2:
 
